@@ -63,6 +63,14 @@ python -m http.server 3000
 # or simply open index.html directly in your browser
 ```
 
+### Option 3: Android APK
+The Android app packages the static Next.js export using Capacitor. Install Android Studio with the Android SDK and JDK 17. Set `JAVA_HOME` to the JDK 17 folder and `ANDROID_HOME` to the SDK folder, then build from Windows:
+```bash
+npm install
+npm run android:apk
+```
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. To open the native project in Android Studio, run `npm run android:open`.
+
 ---
 
 ## GitHub Pages Deployment

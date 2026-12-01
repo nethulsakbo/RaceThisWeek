@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Race This Week</string>
+    <string name="title_activity_main">Race This Week</string>
+    <string name="package_name">com.racethisweek.app</string>
+    <string name="custom_url_scheme">com.racethisweek.app</string>
+</resources>
