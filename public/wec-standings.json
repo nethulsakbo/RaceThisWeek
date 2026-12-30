@@ -1,0 +1,82 @@
+{
+  "seriesId": "wec",
+  "season": 2026,
+  "updatedAt": "2026-12-27T17:00:00Z",
+  "source": "Official FIA WEC 2026 season classification, Hypercar",
+  "timestampLabel": "Snapshot saved",
+  "unavailableReason": "Driver rows are Hypercar crews. LMGT3 standings are on the official site and are not mixed into this table.",
+  "drivers": [
+    {
+      "position": 1,
+      "driver": "Brendon Hartley, Ryō Hirakawa, Sébastien Buemi",
+      "team": "#8",
+      "points": 115
+    },
+    {
+      "position": 2,
+      "driver": "Kamui Kobayashi, Mike Conway, Nyck de Vries",
+      "team": "#7",
+      "points": 97
+    },
+    {
+      "position": 3,
+      "driver": "Kevin Magnussen, Raffaele Marciello",
+      "team": "#15",
+      "points": 85
+    },
+    {
+      "position": 4,
+      "driver": "Earl Bamber, Sébastien Bourdais",
+      "team": "#38",
+      "points": 81
+    },
+    {
+      "position": 5,
+      "driver": "René Rast, Robin Frijns",
+      "team": "#20",
+      "points": 81
+    }
+  ],
+  "teams": [
+    {
+      "position": 1,
+      "team": "Toyota",
+      "points": 215
+    },
+    {
+      "position": 2,
+      "team": "BMW",
+      "points": 172
+    },
+    {
+      "position": 3,
+      "team": "Ferrari",
+      "points": 150
+    },
+    {
+      "position": 4,
+      "team": "Cadillac",
+      "points": 143
+    },
+    {
+      "position": 5,
+      "team": "Alpine",
+      "points": 122
+    },
+    {
+      "position": 6,
+      "team": "Aston Martin",
+      "points": 58
+    },
+    {
+      "position": 7,
+      "team": "Peugeot",
+      "points": 42
+    },
+    {
+      "position": 8,
+      "team": "Genesis",
+      "points": 14
+    }
+  ]
+}

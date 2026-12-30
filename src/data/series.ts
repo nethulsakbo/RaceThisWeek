@@ -2,10 +2,17 @@ import { MotorsportSeriesId, SeriesMeta, SeriesStandings } from "@/types/motorsp
 import f1StandingsData from "./f1-standings.json";
 import f2StandingsData from "./f2-standings.json";
 import f3StandingsData from "./f3-standings.json";
+import motogpStandingsData from "./motogp-standings.json";
+import nascarStandingsData from "./nascar-standings.json";
+import indycarStandingsData from "./indycar-standings.json";
+import wecStandingsData from "./wec-standings.json";
+import formulaEStandingsData from "./formula-e-standings.json";
+import wrcStandingsData from "./wrc-standings.json";
+import imsaStandingsData from "./imsa-standings.json";
 
-const f1Standings: SeriesStandings = { ...f1StandingsData, seriesId: "f1" };
-const f2Standings: SeriesStandings = { ...f2StandingsData, seriesId: "f2" };
-const f3Standings: SeriesStandings = { ...f3StandingsData, seriesId: "f3" };
+function asStandings(seriesId: MotorsportSeriesId, data: Omit<SeriesStandings, "seriesId"> | SeriesStandings): SeriesStandings {
+  return { ...data, seriesId };
+}
 
 export const MOTORSPORT_SERIES: Record<MotorsportSeriesId, SeriesMeta> = {
   f1: {
@@ -131,15 +138,15 @@ export const MOTORSPORT_SERIES: Record<MotorsportSeriesId, SeriesMeta> = {
 };
 
 export const STANDINGS_DATA: Record<MotorsportSeriesId, SeriesStandings> = {
-  f1: f1Standings,
-  f2: f2Standings,
-  f3: f3Standings,
-  motogp: { seriesId: "motogp", season: 2026, updatedAt: "", drivers: [], teams: [] },
-  nascar: { seriesId: "nascar", season: 2026, updatedAt: "", drivers: [], teams: [] },
-  indycar: { seriesId: "indycar", season: 2026, updatedAt: "", drivers: [], teams: [] },
-  wec: { seriesId: "wec", season: 2026, updatedAt: "", drivers: [], teams: [] },
-  "formula-e": { seriesId: "formula-e", season: 2026, updatedAt: "", drivers: [], teams: [] },
-  wrc: { seriesId: "wrc", season: 2026, updatedAt: "", drivers: [], teams: [] },
-  imsa: { seriesId: "imsa", season: 2026, updatedAt: "", drivers: [], teams: [] },
+  f1: asStandings("f1", f1StandingsData as SeriesStandings),
+  f2: asStandings("f2", f2StandingsData as SeriesStandings),
+  f3: asStandings("f3", f3StandingsData as SeriesStandings),
+  motogp: asStandings("motogp", motogpStandingsData as SeriesStandings),
+  nascar: asStandings("nascar", nascarStandingsData as SeriesStandings),
+  indycar: asStandings("indycar", indycarStandingsData as SeriesStandings),
+  wec: asStandings("wec", wecStandingsData as SeriesStandings),
+  "formula-e": asStandings("formula-e", formulaEStandingsData as SeriesStandings),
+  wrc: asStandings("wrc", wrcStandingsData as SeriesStandings),
+  imsa: asStandings("imsa", imsaStandingsData as SeriesStandings),
 };
 

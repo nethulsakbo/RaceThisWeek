@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://your-username.github.io/RaceThisWeek";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://nethulsakbo.github.io/RaceThisWeek";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Race This Week | Major Motorsport Schedules, Live Sessions & Standings",
+    default: "Race This Week | Major Motorsport Schedules, Results & Standings",
     template: "%s | Race This Week",
   },
   description:
-    "See all racing events happening in major motorsports this week on one single page. Formula 1, MotoGP, NASCAR, IndyCar, WEC, Formula E, WRC & IMSA schedules, live session timing, and championship standings.",
+    "See racing events across major motorsports on one page. Formula 1, Formula 2, Formula 3, MotoGP, NASCAR, IndyCar, WEC, Formula E, WRC and IMSA schedules, published results, and championship standings.",
   keywords: [
     "motorsport schedule",
     "F1 schedule this week",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Formula E",
     "WRC",
     "IMSA",
-    "live racing",
+    "race results",
   ],
   authors: [{ name: "Race This Week" }],
   openGraph: {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Race This Week — Major Motorsport Hub",
     description:
-      "All major motorsport events this week: schedules in local time, live session timing and championship standings.",
+      "All major motorsport events this week: schedules in local time, published results and championship standings.",
   },
   robots: {
     index: true,

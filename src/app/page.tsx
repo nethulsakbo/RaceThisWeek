@@ -13,17 +13,19 @@ import { ALL_RACE_EVENTS } from "@/data/calendar";
 import { MOTORSPORT_SERIES, STANDINGS_DATA } from "@/data/series";
 import { MotorsportSeriesId, RaceEvent, SessionItem } from "@/types/motorsport";
 import { isEventThisWeek, isSessionLive, isEventCurrentlyLive } from "@/lib/dateUtils";
+import { parseUrlState } from "@/lib/urlState";
 import { Search, X, Compass } from "lucide-react";
 import { useNow } from "@/hooks/useNow";
 
 function HomeContent() {
   const searchParams = useSearchParams();
 
-  // URL state initialization
-  const urlView = (searchParams.get("view") as ViewTab) || "this-week";
-  const urlSeries = (searchParams.get("series") as MotorsportSeriesId | "all") || "all";
-  const urlWeek = Number(searchParams.get("week") || "0");
-  const urlQuery = searchParams.get("q") || "";
+  // URL state initialization. Unknown views, series, and week values fall back to defaults.
+  const initialUrl = parseUrlState(searchParams);
+  const urlView = initialUrl.view;
+  const urlSeries = initialUrl.series;
+  const urlWeek = initialUrl.week;
+  const urlQuery = initialUrl.query;
 
   const [selectedSeries, setSelectedSeries] = useState<MotorsportSeriesId | "all">(urlSeries);
   const [currentView, setCurrentView] = useState<ViewTab>(urlView);
@@ -116,6 +118,14 @@ function HomeContent() {
   const handlePrevWeek = () => handleWeekOffsetChange(weekOffset - 1);
   const handleNextWeek = () => handleWeekOffsetChange(weekOffset + 1);
   const handleResetThisWeek = () => handleWeekOffsetChange(0);
+
+  // The This Week badge always counts the current calendar week, not the open view.
+  const thisWeekCount = useMemo(() => {
+    return ALL_RACE_EVENTS.filter((event) => {
+      if (selectedSeries !== "all" && event.seriesId !== selectedSeries) return false;
+      return isEventThisWeek(event, now);
+    }).length;
+  }, [now, selectedSeries]);
 
   // Compute counts for series pills
   const seriesCounts = useMemo(() => {
@@ -239,7 +249,7 @@ function HomeContent() {
           <ViewToggle
             currentView={currentView}
             onViewChange={handleViewChange}
-            thisWeekCount={seriesCounts["all"] || 0}
+            thisWeekCount={thisWeekCount}
           />
 
             <div className="relative w-full md:max-w-xs md:shrink-0">

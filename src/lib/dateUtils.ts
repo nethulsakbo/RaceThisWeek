@@ -1,4 +1,4 @@
-import { RaceEvent, SessionItem } from "@/types/motorsport";
+import { RaceEvent, SessionItem } from "../types/motorsport";
 
 export function getWeekRange(date: Date = new Date()) {
   const current = new Date(date);
@@ -37,8 +37,13 @@ export function getEventCurrentStatus(event: RaceEvent, now: Date = new Date()):
   const anyLiveSession = event.sessions.some(s => isSessionLive(s, now));
   if (anyLiveSession) return 'live';
 
+  // Date-only events have no sessions. An empty list must not count as finished.
+  if (event.sessions.length === 0) {
+    return new Date(event.endDate).getTime() < now.getTime() ? 'completed' : 'upcoming';
+  }
+
   const allCompleted = event.sessions.every(s => s.completed || new Date(s.endTime || s.startTime).getTime() < now.getTime());
-  if (allCompleted) return 'completed';
+  if (allCompleted || new Date(event.endDate).getTime() < now.getTime()) return 'completed';
 
   return 'upcoming';
 }
@@ -70,6 +75,9 @@ export function formatEventDateRange(
   const startYear = startParts.find((part) => part.type === "year")?.value;
   const endYear = endParts.find((part) => part.type === "year")?.value;
 
+  if (startMonth === endMonth && startDay === endDay && startYear === endYear) {
+    return `${startMonth} ${startDay}, ${endYear}`;
+  }
   if (startMonth === endMonth && startYear === endYear) {
     return `${startMonth} ${startDay}–${endDay}, ${endYear}`;
   }

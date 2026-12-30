@@ -32,7 +32,18 @@ function isTeamStanding(value: unknown): value is NonNullable<SeriesStandings["t
   );
 }
 
-const LIVE_STANDINGS_SERIES = ["f1", "f2", "f3"] as const;
+const LIVE_STANDINGS_SERIES = [
+  "f1",
+  "f2",
+  "f3",
+  "motogp",
+  "nascar",
+  "indycar",
+  "wec",
+  "formula-e",
+  "wrc",
+  "imsa",
+] as const;
 type LiveStandingsSeriesId = (typeof LIVE_STANDINGS_SERIES)[number];
 
 function isSeriesStandings(
@@ -55,7 +66,9 @@ function isSeriesStandings(
 export function StandingsTable({ standings, searchQuery, onClearSearch }: StandingsTableProps) {
   const seriesIds = Object.keys(standings) as MotorsportSeriesId[];
   const [selectedSeries, setSelectedSeries] = useState<MotorsportSeriesId>("f1");
-  const [viewType, setViewType] = useState<"drivers" | "teams">("drivers");
+  const [viewType, setViewType] = useState<"drivers" | "teams">(
+    standings.f1.drivers.length === 0 && (standings.f1.teams?.length ?? 0) > 0 ? "teams" : "drivers"
+  );
   const [liveStandings, setLiveStandings] = useState<
     Partial<Record<LiveStandingsSeriesId, SeriesStandings>>
   >({});
@@ -146,8 +159,10 @@ export function StandingsTable({ standings, searchQuery, onClearSearch }: Standi
               key={id}
               onClick={() => {
                 setSelectedSeries(id);
-                // If teams not available, fallback to drivers
-                if (!standings[id]?.teams && viewType === "teams") {
+                const next = liveStandings[id as LiveStandingsSeriesId] ?? standings[id];
+                if ((next?.drivers.length ?? 0) === 0 && (next?.teams?.length ?? 0) > 0) {
+                  setViewType("teams");
+                } else if (viewType === "teams" && !(next?.teams && next.teams.length > 0)) {
                   setViewType("drivers");
                 }
               }}
@@ -179,13 +194,19 @@ export function StandingsTable({ standings, searchQuery, onClearSearch }: Standi
             </div>
             <div>
               <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-50">
-                {activeSeries.name} Championship Standings
+                {activeSeries.name} Standings
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                {activeStandings?.season} World Championship
+                {selectedSeries === "formula-e" ? "Season 12, 2025–26" : `${activeStandings?.season} season`}
                 {activeStandings?.updatedAt &&
-                  ` • ${selectedSeries === "f1" ? "Jolpica F1 data published" : "Data timestamp"} ${new Date(activeStandings.updatedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`}
+                  ` • ${activeStandings.timestampLabel ?? "Last refreshed"} ${new Date(activeStandings.updatedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`}
               </p>
+              {activeStandings?.source && (
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Source: {activeStandings.source}</p>
+              )}
+              {activeStandings?.unavailableReason && (
+                <p className="text-[11px] text-amber-700 dark:text-amber-400">{activeStandings.unavailableReason}</p>
+              )}
               {isLiveSeries && (
                 <p className={`text-[11px] ${refreshError ? "text-red-500" : "text-zinc-500 dark:text-zinc-400"}`} aria-live="polite">
                   {refreshError
@@ -198,7 +219,9 @@ export function StandingsTable({ standings, searchQuery, onClearSearch }: Standi
                   href={
                     selectedSeries === "f1"
                       ? "https://api.jolpi.ca/ergast/f1/current/driverStandings/"
-                      : `${activeSeries.officialSite}/en/standings/${activeStandings?.season}/drivers`
+                      : selectedSeries === "f2" || selectedSeries === "f3"
+                      ? `${activeSeries.officialSite}/en/standings/${activeStandings?.season}/drivers`
+                      : activeSeries.officialSite
                   }
                   target="_blank"
                   rel="noreferrer"
@@ -282,8 +305,8 @@ export function StandingsTable({ standings, searchQuery, onClearSearch }: Standi
                   <th className="py-3 pl-6 w-16">Pos</th>
                   <th className="py-3">Driver</th>
                   <th className="py-3">Team</th>
-                  <th className="py-3 text-center">Wins</th>
-                  <th className="py-3 text-center">Podiums</th>
+                  <th className="hidden py-3 text-center sm:table-cell">Wins</th>
+                  <th className="hidden py-3 text-center sm:table-cell">Podiums</th>
                   <th className="py-3 text-right pr-6">PTS</th>
                 </tr>
               </thead>
@@ -311,7 +334,7 @@ export function StandingsTable({ standings, searchQuery, onClearSearch }: Standi
                           <span className="text-zinc-400 font-mono pl-1.5">{d.position}</span>
                         )}
                       </td>
-                      <td className="py-3.5 font-medium text-zinc-900 dark:text-zinc-100">
+                      <td className="py-3.5 pr-3 font-medium text-zinc-900 dark:text-zinc-100">
                         <div className="flex items-center space-x-2">
                           <span>{d.driver}</span>
                           {d.nationality && (
@@ -322,10 +345,10 @@ export function StandingsTable({ standings, searchQuery, onClearSearch }: Standi
                         </div>
                       </td>
                       <td className="py-3.5 text-zinc-500 dark:text-zinc-400">{d.team}</td>
-                      <td className="py-3.5 text-center font-mono text-zinc-600 dark:text-zinc-400">
+                      <td className="hidden py-3.5 text-center font-mono text-zinc-600 dark:text-zinc-400 sm:table-cell">
                         {d.wins ?? "—"}
                       </td>
-                      <td className="py-3.5 text-center font-mono text-zinc-600 dark:text-zinc-400">
+                      <td className="hidden py-3.5 text-center font-mono text-zinc-600 dark:text-zinc-400 sm:table-cell">
                         {d.podiums ?? "—"}
                       </td>
                       <td className="py-3.5 text-right pr-6 font-mono font-bold text-sm text-zinc-900 dark:text-zinc-50">
@@ -342,7 +365,7 @@ export function StandingsTable({ standings, searchQuery, onClearSearch }: Standi
                 <tr className="border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold text-zinc-400 uppercase tracking-wider bg-zinc-50/50 dark:bg-zinc-900/60">
                   <th className="py-3 pl-6 w-16">Pos</th>
                   <th className="py-3">Team / Constructor</th>
-                  <th className="py-3 text-center">Wins</th>
+                  <th className="hidden py-3 text-center sm:table-cell">Wins</th>
                   <th className="py-3 text-right pr-6">PTS</th>
                 </tr>
               </thead>
@@ -358,8 +381,8 @@ export function StandingsTable({ standings, searchQuery, onClearSearch }: Standi
                     <td className="py-3.5 font-medium text-zinc-900 dark:text-zinc-100">
                       {t.team}
                     </td>
-                    <td className="py-3.5 text-center font-mono text-zinc-600 dark:text-zinc-400">
-                      {t.wins ?? 0}
+                    <td className="hidden py-3.5 text-center font-mono text-zinc-600 dark:text-zinc-400 sm:table-cell">
+                      {t.wins ?? "—"}
                     </td>
                     <td className="py-3.5 text-right pr-6 font-mono font-bold text-sm text-zinc-900 dark:text-zinc-50">
                       {t.points}

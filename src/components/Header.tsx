@@ -68,11 +68,11 @@ export function Header({ activeLiveCount }: HeaderProps) {
                 RACE THIS WEEK
               </span>
               <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
-                2026 Season
+                2026–27
               </span>
             </div>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 hidden sm:block">
-              All major motorsport events, schedules, live sessions &amp; standings in one place
+              Schedules, published results, and championship standings
             </p>
           </div>
         </div>

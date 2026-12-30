@@ -1,0 +1,36 @@
+{
+  "seriesId": "imsa",
+  "season": 2026,
+  "updatedAt": "2026-12-27T15:59:00Z",
+  "source": "Official IMSA WeatherTech team standings, updated 27 December 2026",
+  "timestampLabel": "Official page updated",
+  "unavailableReason": "IMSA publishes team standings by class. This table shows the GTP team championship only. LMP2, GTD Pro, and GTD tables are on the official IMSA standings page. A combined driver table was not published there.",
+  "drivers": [],
+  "teams": [
+    {
+      "position": 1,
+      "team": "GTP · #31 Cadillac Whelen",
+      "points": 3020
+    },
+    {
+      "position": 2,
+      "team": "GTP · #93 Acura Meyer Shank Racing w/Curb Agajanian",
+      "points": 2723
+    },
+    {
+      "position": 3,
+      "team": "GTP · #6 Porsche Penske Motorsport",
+      "points": 2709
+    },
+    {
+      "position": 4,
+      "team": "GTP · #24 BMW M Team WRT",
+      "points": 2650
+    },
+    {
+      "position": 5,
+      "team": "GTP · #7 Porsche Penske Motorsport",
+      "points": 2638
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "seriesId": "indycar",
+  "season": 2026,
+  "updatedAt": "2026-12-27T17:00:00Z",
+  "source": "Official IndyCar 2026 standings page",
+  "timestampLabel": "Snapshot saved",
+  "unavailableReason": "The official standings table left the team column blank, so team names are marked unavailable.",
+  "drivers": [
+    {
+      "position": 1,
+      "driver": "Alex Palou",
+      "team": "Unavailable",
+      "points": 631,
+      "wins": 6
+    },
+    {
+      "position": 2,
+      "driver": "Kyle Kirkwood",
+      "team": "Unavailable",
+      "points": 545,
+      "wins": 2
+    },
+    {
+      "position": 3,
+      "driver": "Christian Lundgaard",
+      "team": "Unavailable",
+      "points": 535,
+      "wins": 2
+    },
+    {
+      "position": 4,
+      "driver": "Pato O'Ward",
+      "team": "Unavailable",
+      "points": 522,
+      "wins": 3
+    },
+    {
+      "position": 5,
+      "driver": "David Malukas",
+      "team": "Unavailable",
+      "points": 514,
+      "wins": 0
+    },
+    {
+      "position": 6,
+      "driver": "Scott McLaughlin",
+      "team": "Unavailable",
+      "points": 482,
+      "wins": 1
+    },
+    {
+      "position": 7,
+      "driver": "Marcus Ericsson",
+      "team": "Unavailable",
+      "points": 429,
+      "wins": 1
+    },
+    {
+      "position": 8,
+      "driver": "Josef Newgarden",
+      "team": "Unavailable",
+      "points": 423,
+      "wins": 2
+    },
+    {
+      "position": 9,
+      "driver": "Felix Rosenqvist",
+      "team": "Unavailable",
+      "points": 412,
+      "wins": 1
+    },
+    {
+      "position": 10,
+      "driver": "Rinus VeeKay",
+      "team": "Unavailable",
+      "points": 378,
+      "wins": 0
+    },
+    {
+      "position": 11,
+      "driver": "Will Power",
+      "team": "Unavailable",
+      "points": 368,
+      "wins": 0
+    },
+    {
+      "position": 12,
+      "driver": "Scott Dixon",
+      "team": "Unavailable",
+      "points": 331,
+      "wins": 0
+    },
+    {
+      "position": 13,
+      "driver": "Kyffin Simpson",
+      "team": "Unavailable",
+      "points": 327,
+      "wins": 0
+    },
+    {
+      "position": 14,
+      "driver": "Marcus Armstrong",
+      "team": "Unavailable",
+      "points": 320,
+      "wins": 0
+    },
+    {
+      "position": 15,
+      "driver": "Alexander Rossi",
+      "team": "Unavailable",
+      "points": 307,
+      "wins": 0
+    },
+    {
+      "position": 16,
+      "driver": "Graham Rahal",
+      "team": "Unavailable",
+      "points": 302,
+      "wins": 0
+    },
+    {
+      "position": 17,
+      "driver": "Santino Ferrucci",
+      "team": "Unavailable",
+      "points": 280,
+      "wins": 0
+    },
+    {
+      "position": 18,
+      "driver": "Louis Foster",
+      "team": "Unavailable",
+      "points": 267,
+      "wins": 0
+    },
+    {
+      "position": 19,
+      "driver": "Romain Grosjean",
+      "team": "Unavailable",
+      "points": 259,
+      "wins": 0
+    },
+    {
+      "position": 20,
+      "driver": "Nolan Siegel",
+      "team": "Unavailable",
+      "points": 259,
+      "wins": 0
+    },
+    {
+      "position": 21,
+      "driver": "Christian Rasmussen",
+      "team": "Unavailable",
+      "points": 245,
+      "wins": 0
+    },
+    {
+      "position": 22,
+      "driver": "Dennis Hauger",
+      "team": "Unavailable",
+      "points": 228,
+      "wins": 0
+    },
+    {
+      "position": 23,
+      "driver": "Mick Schumacher",
+      "team": "Unavailable",
+      "points": 213,
+      "wins": 0
+    },
+    {
+      "position": 24,
+      "driver": "Caio Collet",
+      "team": "Unavailable",
+      "points": 203,
+      "wins": 0
+    },
+    {
+      "position": 25,
+      "driver": "Sting Ray Robb",
+      "team": "Unavailable",
+      "points": 182,
+      "wins": 0
+    },
+    {
+      "position": 26,
+      "driver": "Conor Daly",
+      "team": "Unavailable",
+      "points": 24,
+      "wins": 0
+    },
+    {
+      "position": 27,
+      "driver": "Takuma Sato",
+      "team": "Unavailable",
+      "points": 20,
+      "wins": 0
+    },
+    {
+      "position": 28,
+      "driver": "Jack Harvey",
+      "team": "Unavailable",
+      "points": 8,
+      "wins": 0
+    },
+    {
+      "position": 29,
+      "driver": "Jacob Abel",
+      "team": "Unavailable",
+      "points": 6,
+      "wins": 0
+    },
+    {
+      "position": 30,
+      "driver": "Helio Castroneves",
+      "team": "Unavailable",
+      "points": 5,
+      "wins": 0
+    },
+    {
+      "position": 31,
+      "driver": "Ed Carpenter",
+      "team": "Unavailable",
+      "points": 5,
+      "wins": 0
+    },
+    {
+      "position": 32,
+      "driver": "Ryan Hunter-Reay",
+      "team": "Unavailable",
+      "points": 5,
+      "wins": 0
+    },
+    {
+      "position": 33,
+      "driver": "Katherine Legge",
+      "team": "Unavailable",
+      "points": 5,
+      "wins": 0
+    }
+  ],
+  "teams": []
+}

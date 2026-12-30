@@ -34,14 +34,14 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
-      - name: Refresh F1 championship standings
-        run: npm run refresh:f1-standings
-      - name: Refresh F2 and F3 championship standings
-        run: npm run refresh:f2f3-standings
+      - name: Refresh championship standings
+        continue-on-error: true
+        run: npm run refresh:standings
       - name: Build static site
         run: npm run build
         env:
           NEXT_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_BASE_URL: https://nethulsakbo.github.io/RaceThisWeek
 
       - uses: actions/upload-pages-artifact@v3
         with:

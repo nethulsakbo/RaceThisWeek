@@ -5,3 +5,4 @@ out/
 *.local
 .env*.local
 npm-debug.log*
+tsconfig.tsbuildinfo

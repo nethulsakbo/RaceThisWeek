@@ -53,11 +53,11 @@ export function ViewToggle({ currentView, onViewChange, thisWeekCount }: ViewTog
                 : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
             }`}
           >
-            {tab.icon}
+            <span className="hidden md:inline-flex">{tab.icon}</span>
             <span className="md:hidden">{tab.id === "this-week" ? "Week" : tab.id === "upcoming" ? "Upcoming" : tab.id === "past" ? "Results" : "Standings"}</span>
             <span className="hidden md:inline">{tab.label}</span>
-            {tab.badge !== undefined && tab.badge > 0 && (
-              <span className="w-4 h-4 rounded-full bg-red-500 text-white flex items-center justify-center text-[10px] font-bold">
+            {tab.badge !== undefined && (
+              <span className="min-w-4 h-4 px-1 rounded-full bg-red-500 text-white flex items-center justify-center text-[10px] font-bold">
                 {tab.badge}
               </span>
             )}
@@ -65,7 +65,6 @@ export function ViewToggle({ currentView, onViewChange, thisWeekCount }: ViewTog
         );
       })}
       </div>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-y-1 right-1 w-6 rounded-r-xl bg-gradient-to-l from-zinc-100 dark:from-zinc-900/90 md:hidden" />
     </div>
   );
 }

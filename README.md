@@ -1,130 +1,93 @@
-# Race This Week (2026 Motorsport Hub) 🏁
+# Race This Week
 
-A high-performance, minimalist single-page web application displaying all major motorsport events happening around the world this week in one cohesive view.
+A static motorsport schedule site for Formula 1, Formula 2, Formula 3, MotoGP, NASCAR Cup, IndyCar, WEC, Formula E, WRC, and IMSA. The same Next.js export is wrapped with Capacitor for Android.
 
-## Features
+The calendar snapshot in this copy was assembled on 27 December 2026. Dates, session times, results, and standings are included only when a free public source published them. Missing items are marked unavailable.
 
-- **All Major Motorsport Series Supported**:
-  - **Formula 1** (F1)
-  - **FIA Formula 2** (F2)
-  - **FIA Formula 3** (F3)
-  - **MotoGP** (Grand Prix & Sprint)
-  - **NASCAR Cup Series**
-  - **NTT IndyCar Series**
-  - **FIA World Endurance Championship (WEC)**
-  - **ABB FIA Formula E**
-  - **World Rally Championship (WRC)**
-  - **IMSA WeatherTech SportsCar Championship**
+## What the site shows
 
-- **"This Week" Focused View**:
-  - Automatically calculates and isolates events taking place during the current calendar week using live date calculation (`useNow()` ticking clock).
-  - Interactive week navigator: browse Previous Weeks, Next Week, or jump back to Today with one click.
-  - Deep linking / URL state: bookmark or share specific views (`?view=this-week&series=f1&week=0&q=las+vegas`).
+- **This Week** lists events that overlap the current Monday–Sunday week. The badge on that tab always counts this week, including when another view is open.
+- **Upcoming Calendar** and **Recent Results** use the event end date. Past events show as finished even if an older snapshot still said `upcoming`.
+- Session times are shown when a source published them. If only weekend dates are published, the card says the session timetable is unavailable and links to the official schedule.
+- Results appear only when a classification or winner was published. Formula 1 race classifications come from the Jolpica F1 API. Other series show a winner only when that winner was published by the source used for the snapshot.
+- Championship standings are snapshots. Formula 1, Formula 2, Formula 3, and MotoGP can refresh from public sources during deployment. A failed refresh keeps the last saved standings and does not fail the deploy.
+- Formula E standings are marked unavailable in this snapshot because the official standings page was showing the 2027 season with no points, and a complete official 2025-26 table was not available to copy.
+- IMSA standings show the GTP team championship only. LMP2, GTD Pro, and GTD tables stay on the official IMSA standings page. A combined IMSA driver table was not on that page.
+- IndyCar and WRC driver tables leave the team as unavailable when the official table did not publish team names.
 
-- **Detailed Session Schedules & Automatic Local Time**:
-  - Free Practice (FP1, FP2, FP3), Qualifying, Sprints, Shootouts, and Main Grand Prix races.
-  - Every session shows local time with a one-click Local / UTC switcher.
-  - One-click Google Calendar integration per session (`📅` / `+ Cal`).
-  - Broadcaster guide badges (ESPN, Sky Sports, TNT Sports, Peacock, F1 TV, etc.).
-  - Clear session status badges (`Done` / `LIVE`).
+## Data sources
 
-- **Live Session Classification & Timing Results**:
-  - Accessible modal dialog (`role="dialog"`, `aria-modal="true"`, focus trap, Escape key dismiss, backdrop click) showing finishing positions, interval/gap times, team names, fastest lap indicators, and championship points awarded.
+- Formula 1 2026 calendar, session times, race classifications, and standings: [Jolpica F1 API](https://api.jolpi.ca/ergast/f1/)
+- Formula 1 2027 dates and session times: official [Formula 1 2027 race pages](https://www.formula1.com/en/racing/2027)
+- Formula 2 and Formula 3 2026 calendars and standings: [fiaformula2.com](https://www.fiaformula2.com/en/racing/2026) and [fiaformula3.com](https://www.fiaformula3.com/en/racing/2026)
+- Formula 2 and Formula 3 2027 dates: [FIA announcement](https://www.fia.com/news/fia-formula-2-and-formula-3-championships-announce-2027-calendars)
+- MotoGP 2026 weekends, session times, sprint and race classifications, and standings: official MotoGP PulseLive results API used by motogp.com
+- MotoGP 2027 weekend dates: [motogp.com calendar](https://www.motogp.com/en/calendar)
+- NASCAR Cup 2026 race dates, start times, and winners: published 2026 Cup results listing. Standings: official NASCAR points report after Homestead
+- NASCAR Cup 2027 dates: [NASCAR schedule announcement](https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/). Start times were not published.
+- IndyCar 2026 race dates, start times, and winners: published 2026 results listing. 2027 race times and 2026 standings: [indycar.com](https://www.indycar.com/Schedule)
+- WEC dates: official FIA WEC programme and race pages. 2026 Hypercar classification: [fiawec.com](https://www.fiawec.com/en/season/2026)
+- Formula E dates and published winners: [fiaformulae.com calendar](https://www.fiaformulae.com/en/calendar)
+- WRC dates, winners, and driver points: [wrc.com](https://www.wrc.com/en/calendar)
+- IMSA dates: official IMSA event information and 2027 schedule. Team standings: [imsa.com](https://www.imsa.com/weathertech/standings/)
 
-- **Championship Standings**:
-  - Dedicated Championship Standings tab with Drivers & Constructors championship tables across all series (including NASCAR, IndyCar, WRC, and IMSA).
+Jolpica F1 data is available for non-commercial use under CC BY-NC-SA 4.0. See the [Jolpica terms](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md).
 
-- **Design Philosophy**:
-  - Ultra-clean minimalist aesthetic with subtle brand accent borders, dark mode default, persisted theme toggle in `localStorage`, and responsive layout.
+## Run locally
 
----
-
-## Quick Start Options
-
-### Option 1: Full Next.js Application (Static Export)
-```bash
-# 1. Install dependencies
+```bat
 npm install
-
-# 2. Run local development server
 npm run dev
+```
 
-# 3. Build and export static site to ./out
-npm run build
+Open http://localhost:3000.
 
-# 4. Run lint check
+```bat
+npm test
+npm run typecheck
 npm run lint
+npm run build
 ```
 
-### Option 2: Standalone Static Distribution
-Serve `index.html` with any static web server to enable F2/F3 standings auto-refresh. Opening the file directly shows the bundled standings snapshot but browser security prevents fetching updates:
-```bash
-python -m http.server 3000
-# or simply open index.html directly in your browser
+The static export is written to `out`.
+
+## Refresh standings
+
+```bat
+npm run refresh:standings
 ```
 
-### Option 3: Android APK
-The Android app packages the static Next.js export using Capacitor. Install Android Studio with the Android SDK and JDK 17. Set `JAVA_HOME` to the JDK 17 folder and `ANDROID_HOME` to the SDK folder, then build from Windows:
-```bash
+The refresh script tries the current season and, if that season has no data yet, the previous season. If a source times out or returns bad data, the script keeps the previous JSON files and exits successfully so a deploy can continue.
+
+Standings timestamps are labelled as the time the snapshot was saved or last refreshed. They are not the championship's official publication time unless the source itself published that time.
+
+## GitHub Pages
+
+The included workflow builds the static export and publishes `out`.
+
+1. Push to the `main` branch of your GitHub repository.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. The workflow refreshes standings, then runs `npm run build`.
+
+The default public URL used in page metadata is `https://nethulsakbo.github.io/RaceThisWeek`. Override it with `NEXT_PUBLIC_BASE_URL` if the site moves.
+
+## Android
+
+Install Android Studio with the Android SDK and JDK 17. Set `JAVA_HOME` and `ANDROID_HOME`, then:
+
+```bat
 npm install
 npm run android:apk
 ```
-The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. To open the native project in Android Studio, run `npm run android:open`.
 
----
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. The APK script uses `gradlew.bat` on Windows and `./gradlew` on macOS or Linux.
 
-## GitHub Pages Deployment
+To open the native project in Android Studio:
 
-This project uses Next.js Static Export (`output: 'export'`) deployed automatically to GitHub Pages:
+```bat
+npm run android:open
+```
 
-1. **Push to GitHub**:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit for Race This Week"
-   git remote add origin https://github.com/<your-username>/RaceThisWeek.git
-   git push -u origin main
-   ```
+## Removed standalone page
 
-2. **Enable GitHub Pages in Repository Settings**:
-   - Go to your repository on GitHub.
-   - Click **Settings** → **Pages**.
-   - Under **Build and deployment** → **Source**, select **GitHub Actions**.
-   - This must be configured before the first deployment. The workflow's default `GITHUB_TOKEN` cannot create a missing Pages site.
-
-3. **Automatic Deployment**:
-   - The included workflow in `.github/workflows/deploy.yml` will build the project with `npm ci && npm run build` and publish the generated `./out` directory to GitHub Pages.
-   - If the first deployment failed because no Pages site was found, enable Pages as described above, then rerun the workflow.
-   - The workflow also runs every 15 minutes to refresh Formula 1 standings from the [Jolpica F1 API](https://github.com/jolpica/jolpica-f1) and Formula 2/3 driver and team standings from their [official F2](https://www.fiaformula2.com/en/standings) and [official F3](https://www.fiaformula3.com/en/standings) pages. These are published championship standings, not live lap timing; updates appear after the championships publish results.
-   - Jolpica F1 data is available for non-commercial use under CC BY-NC-SA 4.0; see its [terms](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md).
-
-### Use a custom domain
-
-The site is a static export, so you can keep GitHub Pages as the host and point your domain to it:
-
-1. Choose a domain, such as `racing.example.com`. In your domain registrar's DNS settings, add a `CNAME` record for `racing` pointing to `nethulsakbo.github.io`. For an apex domain (`example.com`), use the A/AAAA records in [GitHub's DNS guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-an-apex-domain).
-2. In the repository, open **Settings → Pages**, keep **Source** set to **GitHub Actions**, and enter your domain under **Custom domain**. Complete the DNS check and enable **Enforce HTTPS** when it becomes available.
-3. Add a file named `public/CNAME` containing only your chosen hostname (for example, `racing.example.com`), then commit and push it. This preserves the custom domain in each static deployment.
-4. The workflow reads the Pages base path from `actions/configure-pages`. Project pages use the repository sub-path; a custom domain is served from `/`, so the same build config supports both without editing `next.config.mjs`.
-5. Wait for DNS propagation and verify both the custom URL and HTTPS certificate.
-
-For official race dates and times, cards use the venue timezone by default; the time button cycles through track time, your browser's time, and UTC. Session classifications and non-F1/F2/F3 standings are only shown when synced/published data is available; check the linked series site when this app has no result.
-
----
-
-## File Structure
-
-- `src/types/motorsport.ts` - TypeScript interfaces for events, series, sessions, results, and standings.
-- `src/data/series.ts` - Single source of truth for series metadata, broadcast channels, and synced championship standings.
-- `scripts/refresh-f2f3-standings.mjs` - Refreshes F2/F3 driver and team standings from official championship pages.
-- `src/data/calendar.ts` - Racing calendar with sessions, circuits, and classification results.
-- `src/hooks/useNow.ts` - Ticking clock hook for live updates every 30 seconds.
-- `src/lib/dateUtils.ts` - Date calculations, timezone formatting, and week boundaries.
-- `src/components/Header.tsx` - App header with live indicator, timezone label, and theme persistence.
-- `src/components/SeriesFilter.tsx` - Accessible series filter with event counts and brand indicators.
-- `src/components/RaceCard.tsx` - Motorsport card with session timetable, Local/UTC toggle, and per-session GCal links.
-- `src/components/LiveResultsModal.tsx` - Fully accessible timing and classification results dialog.
-- `src/components/StandingsTable.tsx` - Driver & Constructor Championship standings tables.
-- `src/app/page.tsx` - Main client island with URL state synchronization and Suspense boundary.
-- `index.html` - Self-contained standalone distribution.
-- `.github/workflows/deploy.yml` - GitHub Actions CI/CD deployment to GitHub Pages.
+The old root `index.html` was a second copy of the app with conflicting dates and unsafe HTML insertion. This project now uses only the Next.js app. No dates from that standalone page were copied unless they were independently confirmed from a published source.

@@ -13,6 +13,7 @@ interface LiveResultsModalProps {
 
 export function LiveResultsModal({ event, session, onClose }: LiveResultsModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   // Focus the close button when a results dialog opens.
   useEffect(() => {
@@ -20,11 +21,30 @@ export function LiveResultsModal({ event, session, onClose }: LiveResultsModalPr
     closeRef.current?.focus();
   }, [event, session]);
 
-  // Escape key handler + body scroll lock.
+  // Escape key handler, focus trap, and body scroll lock.
   useEffect(() => {
     if (!event || !session) return;
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => !element.hasAttribute("disabled"));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     const previousOverflow = document.body.style.overflow;
     document.addEventListener("keydown", handler);
@@ -46,6 +66,7 @@ export function LiveResultsModal({ event, session, onClose }: LiveResultsModalPr
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
@@ -100,10 +121,10 @@ export function LiveResultsModal({ event, session, onClose }: LiveResultsModalPr
                 </thead>
                 <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800/60 font-mono text-xs">
                   {results.map((res) => {
-                    const isPodium = res.position <= 3;
+                    const isPodium = res.position !== null && res.position <= 3;
                     return (
                       <tr
-                        key={`${res.driver}-${res.position}`}
+                        key={`${res.driver}-${res.position ?? "nc"}-${res.status ?? ""}`}
                         className={`hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors ${
                           res.position === 1 ? "bg-amber-500/5 font-semibold" : ""
                         }`}
@@ -122,7 +143,7 @@ export function LiveResultsModal({ event, session, onClose }: LiveResultsModalPr
                               3
                             </span>
                           ) : (
-                            <span className="text-zinc-400 pl-1.5">{res.position}</span>
+                            <span className="text-zinc-400 pl-1.5">{res.position ?? "—"}</span>
                           )}
                         </td>
                         <td className="sticky left-12 z-[1] py-2.5 font-sans font-medium text-zinc-900 dark:text-zinc-100 bg-white dark:bg-zinc-900">

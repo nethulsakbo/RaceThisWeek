@@ -46,14 +46,14 @@ export interface SessionItem {
 }
 
 export interface SessionResultDriver {
-  position: number;
+  position: number | null;
   driver: string;
   driverCode?: string;
   driverNumber?: string | number;
   team: string;
   timeOrGap: string;
   points?: number;
-  status?: string;
+  status?: string | null;
 }
 
 export interface RaceEvent {
@@ -77,6 +77,7 @@ export interface RaceEvent {
   sessions: SessionItem[];
   status: 'upcoming' | 'live' | 'completed';
   featured?: boolean;
+  scheduleNote?: string;
 }
 
 export interface StandingEntry {
@@ -100,6 +101,9 @@ export interface SeriesStandings {
   seriesId: MotorsportSeriesId;
   season: number;
   updatedAt: string;
+  source?: string;
+  timestampLabel?: string;
+  unavailableReason?: string;
   drivers: StandingEntry[];
   teams?: TeamStandingEntry[];
 }

@@ -1,0 +1,333 @@
+{
+  "seriesId": "motogp",
+  "season": 2026,
+  "updatedAt": "2026-12-27T17:44:18.983Z",
+  "source": "Official MotoGP PulseLive results API",
+  "timestampLabel": "Last refreshed",
+  "drivers": [
+    {
+      "position": 1,
+      "driver": "Marc Marquez",
+      "nationality": "Spain",
+      "team": "Ducati Lenovo Team",
+      "points": 459,
+      "wins": 7,
+      "podiums": 9
+    },
+    {
+      "position": 2,
+      "driver": "Marco Bezzecchi",
+      "nationality": "Italy",
+      "team": "Aprilia Racing",
+      "points": 419,
+      "wins": 7,
+      "podiums": 13
+    },
+    {
+      "position": 3,
+      "driver": "Jorge Martin",
+      "nationality": "Spain",
+      "team": "Aprilia Racing",
+      "points": 416,
+      "wins": 1,
+      "podiums": 10
+    },
+    {
+      "position": 4,
+      "driver": "Pedro Acosta",
+      "nationality": "Spain",
+      "team": "Red Bull KTM Factory Racing",
+      "points": 334,
+      "wins": 1,
+      "podiums": 8
+    },
+    {
+      "position": 5,
+      "driver": "Ai Ogura",
+      "nationality": "Japan",
+      "team": "SuperFile Trackhouse MotoGP Team",
+      "points": 325,
+      "wins": 1,
+      "podiums": 4
+    },
+    {
+      "position": 6,
+      "driver": "Fabio Di Giannantonio",
+      "nationality": "Italy",
+      "team": "Pertamina Enduro VR46 Racing Team",
+      "points": 310,
+      "wins": 1,
+      "podiums": 3
+    },
+    {
+      "position": 7,
+      "driver": "Raul Fernandez",
+      "nationality": "Spain",
+      "team": "SuperFile Trackhouse MotoGP Team",
+      "points": 308,
+      "wins": 2,
+      "podiums": 8
+    },
+    {
+      "position": 8,
+      "driver": "Alex Marquez",
+      "nationality": "Spain",
+      "team": "BK8 Gresini Racing MotoGP",
+      "points": 208,
+      "wins": 1,
+      "podiums": 3
+    },
+    {
+      "position": 9,
+      "driver": "Francesco Bagnaia",
+      "nationality": "Italy",
+      "team": "Ducati Lenovo Team",
+      "points": 173,
+      "wins": 0,
+      "podiums": 4
+    },
+    {
+      "position": 10,
+      "driver": "Enea Bastianini",
+      "nationality": "Italy",
+      "team": "Red Bull KTM Tech3",
+      "points": 167,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 11,
+      "driver": "Fermin Aldeguer",
+      "nationality": "Spain",
+      "team": "BK8 Gresini Racing MotoGP",
+      "points": 148,
+      "wins": 0,
+      "podiums": 1
+    },
+    {
+      "position": 12,
+      "driver": "Brad Binder",
+      "nationality": "South Africa",
+      "team": "Red Bull KTM Factory Racing",
+      "points": 129,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 13,
+      "driver": "Luca Marini",
+      "nationality": "Italy",
+      "team": "Honda HRC Castrol",
+      "points": 125,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 14,
+      "driver": "Fabio Quartararo",
+      "nationality": "France",
+      "team": "Monster Energy Yamaha MotoGP Team",
+      "points": 87,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 15,
+      "driver": "Diogo Moreira",
+      "nationality": "Brazil",
+      "team": "Pro Honda LCR",
+      "points": 82,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 16,
+      "driver": "Franco Morbidelli",
+      "nationality": "Italy",
+      "team": "Pertamina Enduro VR46 Racing Team",
+      "points": 71,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 17,
+      "driver": "Johann Zarco",
+      "nationality": "France",
+      "team": "Castrol Honda LCR",
+      "points": 66,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 18,
+      "driver": "Joan Mir",
+      "nationality": "Spain",
+      "team": "Honda HRC Castrol",
+      "points": 39,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 19,
+      "driver": "Jack Miller",
+      "nationality": "Australia",
+      "team": "Prima Pramac Yamaha MotoGP",
+      "points": 34,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 20,
+      "driver": "Alex Rins",
+      "nationality": "Spain",
+      "team": "Monster Energy Yamaha MotoGP Team",
+      "points": 31,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 21,
+      "driver": "Iker Lecuona",
+      "nationality": "Spain",
+      "team": "Ducati Lenovo Team",
+      "points": 25,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 22,
+      "driver": "Toprak Razgatlioglu",
+      "nationality": "Türkiye",
+      "team": "Prima Pramac Yamaha MotoGP",
+      "points": 18,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 23,
+      "driver": "Maverick Viñales",
+      "nationality": "Spain",
+      "team": "Red Bull KTM Tech3",
+      "points": 17,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 24,
+      "driver": "Pol Espargaro",
+      "nationality": "Spain",
+      "team": "Red Bull KTM Tech3",
+      "points": 11,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 25,
+      "driver": "Augusto Fernandez",
+      "nationality": "Spain",
+      "team": "Prima Pramac Yamaha MotoGP",
+      "points": 6,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 26,
+      "driver": "Somkiat Chantra",
+      "nationality": "Thailand",
+      "team": "Honda HRC Castrol",
+      "points": 3,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 27,
+      "driver": "Takaaki Nakagami",
+      "nationality": "Japan",
+      "team": "Honda HRC Castrol",
+      "points": 3,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 28,
+      "driver": "Jake Dixon",
+      "nationality": "United Kingdom of Great Britain and Northern Ireland",
+      "team": "Honda HRC Castrol",
+      "points": 2,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 29,
+      "driver": "Cal Crutchlow",
+      "nationality": "United Kingdom of Great Britain and Northern Ireland",
+      "team": "Castrol Honda LCR",
+      "points": 0,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 30,
+      "driver": "Jonas Folger",
+      "nationality": "Germany",
+      "team": "Red Bull KTM Tech3",
+      "points": 0,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 31,
+      "driver": "Lorenzo Savadori",
+      "nationality": "Italy",
+      "team": "SuperFile Trackhouse MotoGP Team",
+      "points": 0,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 32,
+      "driver": "Michele Pirro",
+      "nationality": "Italy",
+      "team": "BK8 Gresini Racing MotoGP",
+      "points": 0,
+      "wins": 0,
+      "podiums": 0
+    },
+    {
+      "position": 33,
+      "driver": "Aleix Espargaro",
+      "nationality": "Spain",
+      "team": "Honda HRC Castrol",
+      "points": 0,
+      "wins": 0,
+      "podiums": 0
+    }
+  ],
+  "teams": [
+    {
+      "position": 1,
+      "team": "Aprilia",
+      "points": 635
+    },
+    {
+      "position": 2,
+      "team": "Ducati",
+      "points": 614
+    },
+    {
+      "position": 3,
+      "team": "KTM",
+      "points": 401
+    },
+    {
+      "position": 4,
+      "team": "Honda",
+      "points": 203
+    },
+    {
+      "position": 5,
+      "team": "Yamaha",
+      "points": 113
+    }
+  ]
+}

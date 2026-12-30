@@ -1,0 +1,71 @@
+{
+  "seriesId": "wrc",
+  "season": 2026,
+  "updatedAt": "2026-12-27T17:00:00Z",
+  "source": "Official WRC championship standings page",
+  "timestampLabel": "Snapshot saved",
+  "unavailableReason": "The official drivers table did not list teams. Manufacturer standings were not copied because a complete official table was not captured.",
+  "drivers": [
+    {
+      "position": 1,
+      "driver": "Elfyn Evans",
+      "team": "Unavailable",
+      "points": 243
+    },
+    {
+      "position": 2,
+      "driver": "Oliver Solberg",
+      "team": "Unavailable",
+      "points": 238
+    },
+    {
+      "position": 3,
+      "driver": "Sami Pajari",
+      "team": "Unavailable",
+      "points": 237
+    },
+    {
+      "position": 4,
+      "driver": "Sébastien Ogier",
+      "team": "Unavailable",
+      "points": 189
+    },
+    {
+      "position": 5,
+      "driver": "Adrien Fourmaux",
+      "team": "Unavailable",
+      "points": 183
+    },
+    {
+      "position": 6,
+      "driver": "Takamoto Katsuta",
+      "team": "Unavailable",
+      "points": 175
+    },
+    {
+      "position": 7,
+      "driver": "Thierry Neuville",
+      "team": "Unavailable",
+      "points": 134
+    },
+    {
+      "position": 8,
+      "driver": "Hayden Paddon",
+      "team": "Unavailable",
+      "points": 38
+    },
+    {
+      "position": 9,
+      "driver": "Joshua McErlean",
+      "team": "Unavailable",
+      "points": 35
+    },
+    {
+      "position": 10,
+      "driver": "Esapekka Lappi",
+      "team": "Unavailable",
+      "points": 33
+    }
+  ],
+  "teams": []
+}

@@ -20,6 +20,7 @@ import {
   formatEventDateRange,
   formatDayAndDate,
   getCountdown,
+  getEventCurrentStatus,
   isSessionLive,
 } from "@/lib/dateUtils";
 
@@ -54,6 +55,7 @@ export function RaceCard({ event, now, onOpenResults }: RaceCardProps) {
   const [expanded, setExpanded] = useState<boolean>(false);
   const [timeMode, setTimeMode] = useState<"track" | "viewer" | "utc">("track");
   const series = MOTORSPORT_SERIES[event.seriesId];
+  const eventStatus = getEventCurrentStatus(event, now);
 
   useEffect(() => {
     setExpanded(window.matchMedia("(min-width: 768px)").matches);
@@ -124,7 +126,7 @@ export function RaceCard({ event, now, onOpenResults }: RaceCardProps) {
                   {countdown.hours}h {countdown.minutes}m
                 </span>
               </span>
-            ) : event.status === "completed" ? (
+            ) : eventStatus === "completed" ? (
               <span className="px-2 py-0.5 rounded text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
                 Final
               </span>
@@ -140,7 +142,7 @@ export function RaceCard({ event, now, onOpenResults }: RaceCardProps) {
           <div className="flex items-center space-x-1.5 text-xs text-zinc-600 dark:text-zinc-400 mt-1.5">
             <MapPin className="w-3.5 h-3.5 shrink-0 text-zinc-500" />
             <span className="truncate">
-              {event.circuit} • {event.location}
+              {event.circuit === event.location ? event.circuit : `${event.circuit} • ${event.location}`}
             </span>
           </div>
 
@@ -148,6 +150,9 @@ export function RaceCard({ event, now, onOpenResults }: RaceCardProps) {
             <Calendar className="w-3.5 h-3.5 shrink-0" />
             <span>{formatEventDateRange(event.startDate, event.endDate, event.venueTimeZone)}</span>
           </div>
+          {event.scheduleNote && (
+            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1.5 leading-snug">{event.scheduleNote}</p>
+          )}
         </div>
 
         {/* Sessions Schedule Breakdown */}

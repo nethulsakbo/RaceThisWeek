@@ -1,0 +1,488 @@
+{
+  "seriesId": "nascar",
+  "season": 2026,
+  "updatedAt": "2026-11-08T23:49:00Z",
+  "source": "Official NASCAR Cup points report after the Homestead finale",
+  "timestampLabel": "Official report published",
+  "drivers": [
+    {
+      "position": 1,
+      "driver": "Kyle Larson",
+      "team": "Hendrick Motorsports",
+      "points": 2501,
+      "wins": 3
+    },
+    {
+      "position": 2,
+      "driver": "Christopher Bell",
+      "team": "Joe Gibbs Racing",
+      "points": 2452,
+      "wins": 1
+    },
+    {
+      "position": 3,
+      "driver": "Denny Hamlin",
+      "team": "Joe Gibbs Racing",
+      "points": 2445,
+      "wins": 4
+    },
+    {
+      "position": 4,
+      "driver": "Ryan Blaney",
+      "team": "Team Penske",
+      "points": 2407,
+      "wins": 4
+    },
+    {
+      "position": 5,
+      "driver": "Tyler Reddick",
+      "team": "23XI Racing",
+      "points": 2397,
+      "wins": 6
+    },
+    {
+      "position": 6,
+      "driver": "Chase Briscoe",
+      "team": "Joe Gibbs Racing",
+      "points": 2386,
+      "wins": 3
+    },
+    {
+      "position": 7,
+      "driver": "Joey Logano",
+      "team": "Team Penske",
+      "points": 2386,
+      "wins": 3
+    },
+    {
+      "position": 8,
+      "driver": "William Byron",
+      "team": "Hendrick Motorsports",
+      "points": 2344,
+      "wins": 1
+    },
+    {
+      "position": 9,
+      "driver": "Ty Gibbs",
+      "team": "Joe Gibbs Racing",
+      "points": 2335,
+      "wins": 2
+    },
+    {
+      "position": 10,
+      "driver": "Austin Cindric",
+      "team": "Team Penske",
+      "points": 2306,
+      "wins": 0
+    },
+    {
+      "position": 11,
+      "driver": "Bubba Wallace",
+      "team": "23XI Racing",
+      "points": 2293,
+      "wins": 0
+    },
+    {
+      "position": 12,
+      "driver": "Chase Elliott",
+      "team": "Hendrick Motorsports",
+      "points": 2287,
+      "wins": 2
+    },
+    {
+      "position": 13,
+      "driver": "Daniel Suárez",
+      "team": "Unavailable",
+      "points": 2243,
+      "wins": 1
+    },
+    {
+      "position": 14,
+      "driver": "Carson Hocevar",
+      "team": "Unavailable",
+      "points": 2234,
+      "wins": 1
+    },
+    {
+      "position": 15,
+      "driver": "Ryan Preece",
+      "team": "RFK Racing",
+      "points": 2226,
+      "wins": 1
+    },
+    {
+      "position": 16,
+      "driver": "Chris Buescher",
+      "team": "RFK Racing",
+      "points": 2212,
+      "wins": 0
+    },
+    {
+      "position": 17,
+      "driver": "Shane Van Gisbergen",
+      "team": "Trackhouse Racing",
+      "points": 774,
+      "wins": 2
+    },
+    {
+      "position": 18,
+      "driver": "Ross Chastain",
+      "team": "Trackhouse Racing",
+      "points": 752,
+      "wins": 0
+    },
+    {
+      "position": 19,
+      "driver": "Brad Keselowski",
+      "team": "RFK Racing",
+      "points": 723,
+      "wins": 0
+    },
+    {
+      "position": 20,
+      "driver": "Michael McDowell",
+      "team": "Spire Motorsports",
+      "points": 691,
+      "wins": 0
+    },
+    {
+      "position": 21,
+      "driver": "Todd Gilliland",
+      "team": "Front Row Motorsports",
+      "points": 656,
+      "wins": 0
+    },
+    {
+      "position": 22,
+      "driver": "Josh Berry",
+      "team": "Wood Brothers Racing",
+      "points": 651,
+      "wins": 0
+    },
+    {
+      "position": 23,
+      "driver": "Erik Jones",
+      "team": "Legacy Motor Club",
+      "points": 643,
+      "wins": 0
+    },
+    {
+      "position": 24,
+      "driver": "Austin Dillon",
+      "team": "Richard Childress Racing",
+      "points": 607,
+      "wins": 0
+    },
+    {
+      "position": 25,
+      "driver": "AJ Allmendinger",
+      "team": "Kaulig Racing",
+      "points": 606,
+      "wins": 0
+    },
+    {
+      "position": 26,
+      "driver": "Alex Bowman",
+      "team": "Hendrick Motorsports",
+      "points": 594,
+      "wins": 0
+    },
+    {
+      "position": 27,
+      "driver": "Zane Smith",
+      "team": "Front Row Motorsports",
+      "points": 584,
+      "wins": 0
+    },
+    {
+      "position": 28,
+      "driver": "Ricky Stenhouse Jr",
+      "team": "HYAK Motorsports",
+      "points": 527,
+      "wins": 0
+    },
+    {
+      "position": 29,
+      "driver": "John H. Nemechek",
+      "team": "Unavailable",
+      "points": 517,
+      "wins": 0
+    },
+    {
+      "position": 30,
+      "driver": "Riley Herbst",
+      "team": "23XI Racing",
+      "points": 495,
+      "wins": 0
+    },
+    {
+      "position": 31,
+      "driver": "Noah Gragson",
+      "team": "Front Row Motorsports",
+      "points": 486,
+      "wins": 0
+    },
+    {
+      "position": 32,
+      "driver": "Cole Custer",
+      "team": "Haas Factory Team",
+      "points": 450,
+      "wins": 0
+    },
+    {
+      "position": 33,
+      "driver": "Connor Zilisch",
+      "team": "Trackhouse Racing",
+      "points": 410,
+      "wins": 0
+    },
+    {
+      "position": 34,
+      "driver": "Ty Dillon",
+      "team": "Kaulig Racing",
+      "points": 395,
+      "wins": 0
+    },
+    {
+      "position": 35,
+      "driver": "Cody Ware",
+      "team": "Rick Ware Racing",
+      "points": 264,
+      "wins": 0
+    },
+    {
+      "position": 36,
+      "driver": "Kyle Busch",
+      "team": "Unavailable",
+      "points": 217,
+      "wins": 0
+    }
+  ],
+  "teams": [
+    {
+      "position": 1,
+      "team": "Hendrick Motorsports #5",
+      "points": 2501
+    },
+    {
+      "position": 2,
+      "team": "Joe Gibbs Racing #20",
+      "points": 2452
+    },
+    {
+      "position": 3,
+      "team": "Joe Gibbs Racing #11",
+      "points": 2445
+    },
+    {
+      "position": 4,
+      "team": "Team Penske #12",
+      "points": 2407
+    },
+    {
+      "position": 5,
+      "team": "23XI Racing #45",
+      "points": 2397
+    },
+    {
+      "position": 6,
+      "team": "Joe Gibbs Racing #19",
+      "points": 2386
+    },
+    {
+      "position": 7,
+      "team": "Team Penske #22",
+      "points": 2386
+    },
+    {
+      "position": 8,
+      "team": "Hendrick Motorsports #24",
+      "points": 2344
+    },
+    {
+      "position": 9,
+      "team": "Joe Gibbs Racing #54",
+      "points": 2335
+    },
+    {
+      "position": 10,
+      "team": "Team Penske #2",
+      "points": 2301
+    },
+    {
+      "position": 11,
+      "team": "23XI Racing #23",
+      "points": 2293
+    },
+    {
+      "position": 12,
+      "team": "Hendrick Motorsports #9",
+      "points": 2287
+    },
+    {
+      "position": 13,
+      "team": "Spire Motorsports #77",
+      "points": 2275
+    },
+    {
+      "position": 14,
+      "team": "Spire Motorsports #7",
+      "points": 2243
+    },
+    {
+      "position": 15,
+      "team": "RFK Racing #60",
+      "points": 2231
+    },
+    {
+      "position": 16,
+      "team": "RFK Racing #17",
+      "points": 2212
+    },
+    {
+      "position": 17,
+      "team": "Trackhouse Racing #97",
+      "points": 774
+    },
+    {
+      "position": 18,
+      "team": "Trackhouse Racing #1",
+      "points": 752
+    },
+    {
+      "position": 19,
+      "team": "RFK Racing #6",
+      "points": 723
+    },
+    {
+      "position": 20,
+      "team": "Spire Motorsports #71",
+      "points": 691
+    },
+    {
+      "position": 21,
+      "team": "Wood Brothers Racing #21",
+      "points": 676
+    },
+    {
+      "position": 22,
+      "team": "Front Row Motorsports #34",
+      "points": 656
+    },
+    {
+      "position": 23,
+      "team": "Legacy Motor Club #43",
+      "points": 643
+    },
+    {
+      "position": 24,
+      "team": "Hendrick Motorsports #48",
+      "points": 638
+    },
+    {
+      "position": 25,
+      "team": "Richard Childress Racing #3",
+      "points": 607
+    },
+    {
+      "position": 26,
+      "team": "Kaulig Racing #16",
+      "points": 606
+    },
+    {
+      "position": 27,
+      "team": "Front Row Motorsports #38",
+      "points": 584
+    },
+    {
+      "position": 28,
+      "team": "HYAK Motorsports #47",
+      "points": 527
+    },
+    {
+      "position": 29,
+      "team": "23XI Racing #35",
+      "points": 520
+    },
+    {
+      "position": 30,
+      "team": "Legacy Motor Club #42",
+      "points": 517
+    },
+    {
+      "position": 31,
+      "team": "Front Row Motorsports #4",
+      "points": 486
+    },
+    {
+      "position": 32,
+      "team": "Richard Childress Racing #133",
+      "points": 482
+    },
+    {
+      "position": 33,
+      "team": "Haas Factory Team #41",
+      "points": 450
+    },
+    {
+      "position": 34,
+      "team": "Trackhouse Racing #88",
+      "points": 410
+    },
+    {
+      "position": 35,
+      "team": "Kaulig Racing #10",
+      "points": 395
+    },
+    {
+      "position": 36,
+      "team": "23XI Racing #67",
+      "points": 330
+    },
+    {
+      "position": 37,
+      "team": "Rick Ware Racing #51",
+      "points": 264
+    },
+    {
+      "position": 38,
+      "team": "Garage 66 #66",
+      "points": 64
+    },
+    {
+      "position": 39,
+      "team": "Live Fast Motorsports #78",
+      "points": 54
+    },
+    {
+      "position": 40,
+      "team": "NY Racing Team #44",
+      "points": 53
+    },
+    {
+      "position": 41,
+      "team": "Richard Childress #33",
+      "points": 40
+    },
+    {
+      "position": 42,
+      "team": "Trackhouse Racing #91",
+      "points": 11
+    },
+    {
+      "position": 43,
+      "team": "Legacy Motor Club #84",
+      "points": 9
+    },
+    {
+      "position": 44,
+      "team": "Beard Motorsports #62",
+      "points": 6
+    },
+    {
+      "position": 45,
+      "team": "JR Motorsports #40",
+      "points": 1
+    }
+  ]
+}
